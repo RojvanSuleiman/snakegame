@@ -1,0 +1,858 @@
+body {
+  margin: 0;
+  background: #000;
+  overflow: hidden; /* game default */
+  font-family: Arial, sans-serif;
+}
+
+/* Pages like login/store should be scrollable on small screens */
+body.page{ overflow:auto; }
+
+#gameContainer {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+canvas {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+#pauseBtn, #boostBtn {
+  position: fixed;
+  right: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  z-index: 20;
+}
+#pauseBtn { top: 20px; }
+#boostBtn { top: 70px; }
+
+
+#hudPanel {
+  position: fixed;
+  left: 20px;
+  top: 20px;
+  width: 170px;
+  padding: 12px;
+  color: #fff;
+  border: 3px solid red;
+  background: rgba(0,0,0,0.35);
+  z-index: 20;
+  line-height: 1.4;
+}
+.page { display:flex; justify-content:center; align-items:center; height:100vh; color:#fff; }
+.card { background:#111; border:2px solid #333; padding:18px; border-radius:12px; color:#fff; }
+.card.wide { width:min(900px, 92vw); }
+.err { color:#ff6b6b; }
+
+.card input { display:block; width:260px; margin:10px 0; padding:10px; }
+.card button { padding:10px 18px; font-size:16px; }
+
+#overlay{
+  position:fixed; inset:0; background:rgba(0,0,0,0.55);
+  display:flex; justify-content:center; align-items:center;
+  z-index:50;
+}
+
+.topRight{
+  position:fixed; right:20px; top:20px; color:#fff; text-decoration:none;
+  border:2px solid #444; padding:8px 12px; border-radius:10px; z-index:60;
+}
+.topLeft{
+  position:fixed; left:20px; top:20px; color:#fff; text-decoration:none;
+  border:2px solid #444; padding:8px 12px; border-radius:10px; z-index:60;
+}
+
+.skins{ display:flex; gap:14px; flex-wrap:wrap; margin-top:14px; }
+.skin{ border:2px solid #333; padding:10px; border-radius:12px; width:160px; text-align:center; }
+.skin img{ width:140px; height:140px; object-fit:contain; background:#000; border-radius:10px; }
+.skin button{ width:100%; margin-top:8px; }
+/* HOME PAGE */
+body.home{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  background: url("home.jpg") center/cover no-repeat;
+  font-family: Arial, sans-serif;
+}
+
+.homeTop{
+  position:fixed;
+  top:20px;
+  right:20px;
+  display:flex;
+  gap:10px;
+  z-index:30;
+}
+
+.homeBtn{
+  color:#fff;
+  text-decoration:none;
+  padding:10px 14px;
+  border-radius:12px;
+  border:2px solid rgba(255,255,255,0.25);
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(6px);
+}
+
+.homeCenter{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.homeCard{
+  width:min(520px, 92vw);
+  padding:22px;
+  border-radius:16px;
+  border:2px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.45);
+  color:#fff;
+  text-align:center;
+  backdrop-filter: blur(8px);
+}
+
+.primaryBtn, .secondaryBtn{
+  display:block;
+  margin:12px auto 0 auto;
+  width:70%;
+  padding:12px 16px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+.primaryBtn{
+  background:#ffd400;
+  color:#000;
+}
+
+.secondaryBtn{
+  background: rgba(255,255,255,0.12);
+  color:#fff;
+  border:2px solid rgba(255,255,255,0.18);
+}
+
+
+#pauseOverlay{
+  position:fixed;
+  inset:0;
+  background: rgba(0,0,0,0.6);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:80;
+}
+
+/* JS toggles the pause menu using classList.add('show') */
+#pauseOverlay.show{ display:flex; }
+
+.pauseCard{
+  width:min(420px, 90vw);
+  padding:18px;
+  border-radius:16px;
+  background: rgba(15,15,15,0.9);
+  border:2px solid rgba(255,255,255,0.18);
+  color:#fff;
+  text-align:center;
+}
+
+.pauseCard h2{ margin: 6px 0 14px 0; }
+
+.pauseActions button{
+  width:80%;
+  padding:12px 14px;
+  margin:10px auto 0 auto;
+  display:block;
+  border-radius:14px;
+  border:none;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.pauseResume{ background:#ffd400; color:#000; }
+.pauseQuit{ background: rgba(255,255,255,0.12); color:#fff; border:2px solid rgba(255,255,255,0.18); }
+.pauseStore{ background: rgba(255,255,255,0.12); color:#fff; border:2px solid rgba(255,255,255,0.18); }
+
+.confirmRow{
+  margin-top:12px;
+  display:none;
+  gap:10px;
+  justify-content:center;
+}
+
+.confirmRow button{
+  width:auto;
+  padding:10px 14px;
+  border-radius:12px;
+  border:none;
+  font-weight:bold;
+}
+.confirmYes{ background:#ff4d4d; color:#fff; }
+.confirmNo{ background: rgba(255,255,255,0.12); color:#fff; border:2px solid rgba(255,255,255,0.18); }
+.leaderWrap{
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  width: min(720px, 92vw);
+  z-index: 25;
+}
+
+.leaderCard{
+  padding: 14px 14px 12px 14px;
+  border-radius: 16px;
+  border: 2px solid rgba(255,255,255,0.18);
+  background: rgba(0,0,0,0.45);
+  color: #fff;
+  backdrop-filter: blur(8px);
+}
+
+.leaderCard h2{
+  margin: 4px 0 6px 0;
+}
+
+.leaderHint{
+  margin: 0 0 10px 0;
+  opacity: 0.8;
+  font-size: 14px;
+}
+
+.leaderTableWrap{
+  overflow: auto;
+  max-height: 260px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.leaderTable{
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.leaderTable th, .leaderTable td{
+  padding: 10px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.10);
+}
+
+.leaderTable thead th{
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.55);
+  backdrop-filter: blur(8px);
+  text-align: left;
+}
+
+.leaderTable tbody tr:hover{
+  background: rgba(255,255,255,0.06);
+}
+/* ==========================
+   MOBILE RESPONSIVE HOME
+   ========================== */
+@media (max-width: 768px) {
+
+  /* keep background nice */
+  body.home{
+    background-position: center;
+  }
+
+  /* top buttons */
+  .homeTop{
+    top: 12px;
+    right: 12px;
+    gap: 8px;
+  }
+  .homeBtn{
+    padding: 8px 12px;
+    border-radius: 12px;
+    font-size: 14px;
+  }
+
+  /* center card: smaller, clean, still centered */
+  .homeCenter{
+    align-items: center;
+    padding: 16px;
+  }
+
+  .homeCard{
+    width: min(520px, 92vw);
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .homeCard h1{
+    font-size: 26px;
+    margin: 6px 0 8px 0;
+  }
+
+  .homeCard p{
+    font-size: 14px;
+    margin: 0 0 10px 0;
+    opacity: 0.9;
+  }
+
+  /* buttons become full-width and bigger for touch */
+  .primaryBtn, .secondaryBtn{
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 16px;
+  }
+
+  /* LEADERBOARD: turn into bottom sheet */
+  .leaderWrap{
+    position: fixed;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    top: auto;
+    width: auto;
+    z-index: 40;
+  }
+
+  .leaderCard{
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(0,0,0,0.55);
+  }
+
+  .leaderCard h2{
+    font-size: 16px;
+    margin: 0 0 6px 0;
+  }
+
+  .leaderHint{
+    font-size: 12px;
+    margin: 0 0 8px 0;
+  }
+
+  /* scroll area inside, not the whole page */
+  .leaderTableWrap{
+    max-height: 180px;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* make table readable on small screens */
+  .leaderTable{
+    font-size: 12px;
+  }
+  .leaderTable th, .leaderTable td{
+    padding: 8px 8px;
+    white-space: nowrap;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 420px) {
+  .homeCard{
+    width: 94vw;
+    padding: 14px;
+  }
+  .homeCard h1{
+    font-size: 24px;
+  }
+  .leaderTableWrap{
+    max-height: 160px;
+  }
+}
+
+/* ==========================
+   PHONE LANDSCAPE FIXES
+   (short screens where things overlap)
+   ========================== */
+@media (max-height: 520px) and (orientation: landscape) {
+  /* allow scrolling instead of squishing everything */
+  body.home{ overflow:auto; }
+
+  .homeCenter{ height:auto; padding: 64px 14px 14px 14px; }
+  .homeCard{ width: min(520px, 94vw); padding: 14px; }
+
+  .leaderWrap{
+    position: static;
+    width: auto;
+    margin: 10px 14px 16px 14px;
+  }
+  .leaderTableWrap{ max-height: 180px; }
+
+  /* store/login pages */
+  body{ overflow:auto; }
+  .page{ height:auto; min-height:100vh; padding: 70px 12px 14px 12px; }
+  .card.wide{ width: min(980px, 96vw); max-height: none; }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  /* store: make skins fit nicer */
+  .skins{ gap: 10px; }
+  .skin{ width: 140px; }
+  .skin img{ width: 120px; height: 120px; }
+}
+/* ==========================
+   MOBILE GAME CONTROLS
+   ========================== */
+#mobileControls { display:none; }
+
+@media (pointer: coarse) and (max-width: 1024px) {
+  /* show joystick on touch devices */
+  #mobileControls{
+    display:block;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 38vh;                 /* bottom control area */
+    pointer-events: none;         /* only joystick takes events */
+    z-index: 70;
+  }
+
+  /* joystick bottom-left */
+  #joystickBase{
+    pointer-events: auto;
+    position: absolute;
+    left: 18px;
+    bottom: 18px;
+    width: 150px;
+    height: 150px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.25);
+    border: 3px solid rgba(255,255,255,0.20);
+    backdrop-filter: blur(6px);
+    touch-action: none;           /* IMPORTANT: stops page scroll while dragging */
+  }
+
+  #joystickKnob{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 62px;
+    height: 62px;
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+    background: rgba(255,255,255,0.14);
+    border: 3px solid rgba(255,255,255,0.22);
+    box-shadow: 0 10px 22px rgba(0,0,0,0.35);
+  }
+
+  /* HUD stays top-left but smaller */
+  #hudPanel{
+    position: fixed;
+    left: 12px;
+    top: 12px;
+    z-index: 80;
+    transform: scale(0.92);
+    transform-origin: top left;
+  }
+
+  /* Pause top-right */
+  #pauseBtn{
+    position: fixed;
+    right: 12px;
+    top: 12px;
+    z-index: 85;
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+
+  /* Boost becomes BIG bottom-right (like your screenshot) */
+  #boostBtn{
+    position: fixed;
+    right: 18px;
+    bottom: 22px;
+    z-index: 85;
+    width: 160px;
+    height: 64px;
+    border-radius: 16px;
+    font-size: 18px;
+    font-weight: 700;
+    touch-action: none;
+  }
+}
+
+/* Even better on LANDSCAPE phones */
+@media (pointer: coarse) and (max-width: 1024px) and (orientation: landscape) {
+  #mobileControls{ height: 44vh; }
+  #joystickBase{
+    width: 170px;
+    height: 170px;
+  }
+  #boostBtn{
+    width: 190px;
+    height: 70px;
+    bottom: 20px;
+  }
+}
+
+/* Non-game pages must still be scrollable on small/landscape screens */
+body.page{ overflow:auto; }
+
+/* Container must not block the canvas */
+#gameContainer{
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Canvas must fill screen */
+#gameCanvas{
+  width: 100vw;
+  height: 100vh;
+  display:block;
+}
+
+/* HUD and buttons always above */
+#hudPanel{ position: fixed; left: 16px; top: 16px; z-index: 90; }
+#pauseBtn{ position: fixed; right: 16px; top: 16px; z-index: 95; }
+#boostBtn{ position: fixed; right: 16px; top: 70px; z-index: 95; }
+
+/* Pause overlay above everything */
+#pauseOverlay{ z-index: 120; }
+
+/* Mobile controls default hidden on desktop */
+#mobileControls{ display:none; }
+
+/* ===== MOBILE: joystick LEFT + boost RIGHT ===== */
+@media (pointer: coarse) and (max-width: 1024px){
+  #mobileControls{
+    display:block;
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    pointer-events: none;
+  }
+
+  #joystickBase{
+    pointer-events: auto;
+    position: fixed;
+    left: 18px;
+    bottom: 18px;
+    width: 170px;
+    height: 170px;
+    border-radius: 999px;
+    background: rgba(0,0,0,0.25);
+    border: 3px solid rgba(255,255,255,0.20);
+    backdrop-filter: blur(6px);
+    touch-action: none;
+  }
+
+  #joystickKnob{
+    position:absolute;
+    left:50%;
+    top:50%;
+    width: 64px;
+    height: 64px;
+    border-radius: 999px;
+    transform: translate(-50%,-50%);
+    background: rgba(255,255,255,0.14);
+    border: 3px solid rgba(255,255,255,0.22);
+  }
+
+  /* Boost big bottom-right */
+  #boostBtn{
+    right: 18px !important;
+    bottom: 22px !important;
+    top: auto !important;
+    width: 190px !important;
+    height: 70px !important;
+    border-radius: 16px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    touch-action: none;
+  }
+
+  /* Pause top-right */
+  #pauseBtn{
+    right: 12px !important;
+    top: 12px !important;
+    padding: 10px 14px;
+    border-radius: 12px;
+  }
+}
+/* Pause overlay MUST be hidden by default */
+#pauseOverlay{
+  display: none;
+}
+
+/* When JS opens it, it becomes flex */
+#pauseOverlay.show{
+  display: flex;
+}
+/* FORCE joystick to receive touch */
+#mobileControls { pointer-events: none !important; }
+#joystickBase, #joystickKnob { pointer-events: auto !important; }
+#joystickBase { touch-action: none !important; }
+
+
+/* STORE button states */
+.btnOwned{ background: rgba(255,255,255,0.14); color:#fff; border:2px solid rgba(255,255,255,0.22); }
+.btnSelected{ background:#ffd400; color:#000; }
+
+/* STORE: better layout on short landscape phones */
+@media (max-height: 520px) and (orientation: landscape) {
+  body.page{ overflow:auto; }
+  .card.wide{ padding: 12px; }
+  .skins{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+    gap: 10px;
+  }
+  .skin{ width: auto; padding: 8px; }
+  .skin img{ width: 100%; height: 92px; }
+}
+/* ===== MOBILE / TABLET RESPONSIVE FIX ===== */
+@media (max-width: 900px) {
+
+  body {
+    overflow-x: hidden;
+  }
+
+  .card,
+  .card.wide {
+    width: 95%;
+    max-width: 95%;
+    margin: 12px auto;
+  }
+
+  .skinBuilder {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .builderLeft,
+  .builderRight {
+    width: 100%;
+  }
+
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  canvas#preview {
+    max-width: 100%;
+    height: auto;
+  }
+
+  table {
+    width: 100%;
+    overflow-x: auto;
+    display: block;
+  }
+
+/* pages (store/create/online/admin) */
+body.page{ overflow:auto; }
+
+.card, .card.wide{
+  width: min(520px, 92vw);
+  max-width: 92vw;
+  margin: 70px auto 18px auto;
+  box-sizing: border-box;
+}
+
+.card input,
+.card select,
+.card textarea{
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+
+.card button{
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skins{
+  justify-content: center;
+}
+.skin{
+  width: min(160px, 44vw);
+}
+
+/* keep back/logout fixed but smaller */
+.topLeft, .topRight{
+  position: fixed;
+  top: 12px;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.topLeft{ left: 12px; }
+.topRight{ right: 12px; }
+
+/* prevent long lists causing side scroll */
+.roomsList, .subCard{ max-width: 100%; }
+}
+
+
+
+/* ==============================
+   RESPONSIVE FIXES (PORTRAIT + LANDSCAPE)
+   Focus: login.php, online.php, store.php, create_skin.php, home.php
+   ============================== */
+
+/* Make cards naturally fit small screens */
+.page{
+  padding: 30px 14px 24px; /* room for Back/Logout buttons */
+  box-sizing: border-box;
+}
+.card{
+  width: min(560px, 94vw);
+  box-sizing: border-box;
+}
+.card input,
+.card select,
+.card textarea{
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Prevent tables or wide blocks from breaking layout */
+.card .tableWrap,
+.homeCard .tableWrap{
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* HOME: allow scroll on small devices and prevent leaderboard overflow */
+@media (max-width: 600px){
+  body.home{ overflow:auto; height:auto; min-height:100vh; }
+  .homeCenter{ height:auto; min-height:100vh; padding: 80px 12px 16px; box-sizing:border-box; align-items:flex-start; }
+  .homeCard{ padding: 16px; }
+  .homeCard h1{ margin-top: 4px; }
+}
+
+/* LANDSCAPE: phones/tablets have low height -> content gets cut off.
+   Fix by top-aligning and enabling scrolling. */
+@media (max-height: 520px) and (orientation: landscape){
+  body.page{ overflow-y:auto; }
+  .page{
+    height: auto !important;
+    min-height: 100vh;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding-top: 64px;
+    padding-bottom: 18px;
+  }
+  .card{
+    max-height: calc(100vh - 92px);
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Ultra-small landscape (very short height) */
+@media (max-height: 420px) and (orientation: landscape){
+  .page{ padding-top: 56px; }
+  .topLeft, .topRight{ top: 10px; }
+  .card{ padding: 14px; }
+}
+/* Allow scrolling on pages with tall content */
+body {
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+}
+/* ===============================
+   GLOBAL SCROLL FIX (ALL PAGES)
+   =============================== */
+
+/* Main layout wrappers used across pages */
+.page,
+.page-container,
+.wrapper,
+.center,
+.center-container,
+.main,
+.main-wrapper {
+  min-height: 100vh;
+  height: auto;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 80px 12px 24px;
+}
+
+/* Cards / panels should never lock height */
+.card,
+.panel,
+.box {
+  max-height: none !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Landscape phones: always allow scrolling */
+@media (max-height: 520px) {
+  body {
+    overflow-y: auto;
+  }
+}
+/* ===============================
+   GLOBAL SCROLL FIX (FINAL)
+   =============================== */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: auto;
+  min-height: 100vh;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Page layout (login / store / online / create / admin) */
+body.page {
+  overflow-y: auto;
+}
+
+/* Wrapper must NOT lock height */
+.page {
+  min-height: 100vh;
+  height: auto !important;
+  display: flex;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  padding: 80px 14px 24px;
+  box-sizing: border-box;
+}
+
+/* Cards must be allowed to grow */
+.card,
+.card.wide {
+  height: auto !important;
+  max-height: none !important;
+  overflow: visible !important;
+}
+
+/* LANDSCAPE phones: force scroll */
+@media (max-height: 520px) {
+  html, body {
+    overflow-y: auto !important;
+  }
+
+  .page {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+  }
+}
+/* AI toggle (Allow AI snakes) */
+.ai-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.ai-toggle input[type="checkbox"] {
+  margin: 0;
+}
