@@ -5,9 +5,12 @@ window.addEventListener("error", (e) => console.error(e));
 // Snake Arena Battle - FULL
 // ==========================
 
-const ONLINE = false; // static site = offline only
+const IS_STATIC_SITE = location.hostname.includes("onrender.com");
+
+const ONLINE = !IS_STATIC_SITE && navigator.onLine;
+
 const API_BASE = ONLINE
-  ? "https://YOUR-BACKEND.onrender.com"
+  ? "https://snakegame-ta46.onrender.com"
   : null;
 
 // Optional: log once (you can remove later)
