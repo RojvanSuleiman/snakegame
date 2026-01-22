@@ -5,7 +5,7 @@ window.addEventListener("error", (e) => console.error(e));
 // Snake Arena Battle - FULL
 // ==========================
 
-const ONLINE = navigator.onLine;
+const ONLINE = false; // static site = offline only
 const API_BASE = ONLINE
   ? "https://YOUR-BACKEND.onrender.com"
   : null;
